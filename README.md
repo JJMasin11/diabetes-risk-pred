@@ -147,6 +147,7 @@ Heavy alcohol use appears as risk-reducing in the model due to a spurious patter
 diabetes-risk-pred/
 ├── .github/
 │   └── workflows/        # CI/CD Pipelines
+├── docker/               # Docker containers
 ├── data/                 # Raw BRFSS data
 ├── etl/                  # Data loading and MLflow experiment logging
 ├── notebook/             # EDA and model development
@@ -158,11 +159,6 @@ diabetes-risk-pred/
 ├── templates/            # Flask HTML templates
 ├── tests/                # Test suite
 ├── app.py                # Flask frontend entry point
-├── docker-compose.yml    # Builds and runs all services plus a local PostgreSQL database
-├── Dockerfile.api        # Prediction API container
-├── Dockerfile.seed       # Populates local database when using docker-compose.yml
-├── Dockerfile.train      # Training pipeline container
-├── Dockerfile.web        # Web app container
 └── requirements.txt      # Python dependencies
 ```
 
@@ -187,6 +183,9 @@ diabetes-risk-pred/
 
 **3. Start the database**
 
+All of the dockerfiles are kept in the `/docker` directory.
+
+- `cd docker`
 - `docker compose up -d postgres`
 
 **4. Load dataset**

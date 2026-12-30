@@ -222,3 +222,4 @@ catboost_info/
 # Other files to ignore
 Final Notebook Structure.txt
 roadmap.md
+.DS_Store

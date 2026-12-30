@@ -17,7 +17,7 @@ jobs:
           password: ${{ secrets.AZURE_CLIENT_SECRET }}
 
       - run: |
-          docker build -f Dockerfile.train -t ${{ secrets.ACR_LOGIN_SERVER }}/diabetes-train:latest .
+          docker build -f docker/Dockerfile.train -t ${{ secrets.ACR_LOGIN_SERVER }}/diabetes-train:latest .
           docker push ${{ secrets.ACR_LOGIN_SERVER }}/diabetes-train:latest
 
       # Run training job and restart FastAPI container

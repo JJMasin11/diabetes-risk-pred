@@ -1,3 +1,5 @@
+name: diabetes-risk-pred
+
 services:
   postgres:
     image: postgres:16
@@ -8,7 +10,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - ./sql/create_tables.sql:/docker-entrypoint-initdb.d/01_create_tables.sql:ro
+      - ../sql/create_tables.sql:/docker-entrypoint-initdb.d/01_create_tables.sql:ro
       - pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
@@ -18,9 +20,9 @@ services:
 
   seed:
     build:
-      context: .
-      dockerfile: Dockerfile.seed
-    env_file: .env
+      context: ..
+      dockerfile: docker/Dockerfile.seed
+    env_file: ../.env
     depends_on:
       postgres:
         condition: service_healthy
@@ -28,34 +30,34 @@ services:
 
   train:
     build:
-      context: .
-      dockerfile: Dockerfile.train
-    env_file: .env
+      context: ..
+      dockerfile: docker/Dockerfile.train
+    env_file: ../.env
     depends_on:
       postgres:
         condition: service_healthy
     volumes:
-      - ./artifacts:/app/artifacts
-      - ./mlruns:/app/mlruns
+      - ../artifacts:/app/artifacts
+      - ../mlruns:/app/mlruns
     profiles: ["train"]
 
   api:
     build:
-      context: .
-      dockerfile: Dockerfile.api
-    env_file: .env
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    env_file: ../.env
     depends_on:
       postgres:
         condition: service_healthy
     volumes:
-      - ./artifacts:/app/artifacts
+      - ../artifacts:/app/artifacts
     ports:
       - "8000:8000"
 
   web:
     build:
-      context: .
-      dockerfile: Dockerfile.web
+      context: ..
+      dockerfile: docker/Dockerfile.web
     environment:
       - FASTAPI_URL=http://api:8000
     ports:
